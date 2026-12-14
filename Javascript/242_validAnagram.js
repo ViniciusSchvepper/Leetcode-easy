@@ -11,12 +11,12 @@ var isAnagram = function(s, t) {
     if (s.length !== t.length) return false
 
     const transformArr = (val) => Array.from(val).sort()
-
     return transformArr(s).every((val, index) => val === transformArr(t)[index])
 };
 
 const s1 = 'anagram'
 const t1 = 'nagaram'
+
 const s2 = 'rat'
 const t2 = 'car'
 

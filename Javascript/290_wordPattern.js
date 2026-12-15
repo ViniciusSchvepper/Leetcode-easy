@@ -21,8 +21,6 @@ var wordPattern = function(pattern, s) {
         obj[pattern[i]] = sArr[i]
     }
 
-    console.log(obj)
-
     const objVals = Object.values(obj)
 
     if (new Set(objVals).size !== objVals.length) return false

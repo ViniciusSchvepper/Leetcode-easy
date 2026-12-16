@@ -10,6 +10,26 @@ var isPalindrome = function(s) {
     return false
 };
 
+var isPalindrome2 = function(s) {
+    //Using two pointers
+    const onlyAlphaNumeric = s.replace(/[^a-z0-9]+/gi,'').toLowerCase()
+    const stringLen = onlyAlphaNumeric.length
+
+    let left = 0
+    let right = stringLen - 1
+
+    while (right > left) {
+        if (onlyAlphaNumeric[right] === onlyAlphaNumeric[left]) {
+            left++
+            right--
+        } else {
+            return false
+        }
+    }
+    
+    return true
+}
+
 const s1 = "A man, a plan, a canal: Panama";
 const s2 = "race a car";
 const s3 = " ";

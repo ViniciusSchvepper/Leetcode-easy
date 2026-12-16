@@ -10,28 +10,23 @@ and you may return the result in any order.
  * @return {number[]}
  */
 var intersect = function(nums1, nums2) {
-    const obj = {}
-    
-    for (const num2 of nums2) {
-        if (Object.hasOwn(obj, num2)) {
-            obj[num2] += 1
-        } else {
-            obj[num2] = 1
-        }
+     const obj = {}
+    const result = []
+
+    for (const num1 of nums1) {
+        obj[num1] = (obj[num1] += obj[num1])|| 1
     }
 
-    const result = []
-    
-    for (const num1 of nums1) {
-        if (Object.hasOwn(obj, num1)) {
-            obj[num1] -= 1
-            if (obj[num1] >= 0 )
-            result.push(num1)
+    for (const num2 of nums2) {
+        if (Object.hasOwn(obj, num2)) {
+            result.push(num2)
+
+            obj[num2] --
+            if (obj[num2] === 0) delete obj[num2]
         }
     }
 
     return result
-
 }
 
 
